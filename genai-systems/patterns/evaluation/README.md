@@ -286,13 +286,14 @@ Calibration target: judge-human Spearman correlation > 0.7
 | Ignoring latency in eval | Include latency as eval metric; quality at 10s p99 ≠ quality at 500ms |
 | Golden set never updated | Refresh quarterly; add new failure cases found in production |
 
+Related: [Model Serving](../../../ml-systems/patterns/model-serving/) (shadow mode and champion/challenger do the same job for classical ML models).
+
 ---
 
 ## Used In
 - [RAG Pipeline](../../cases/rag-pipeline/) — retrieval recall, context precision, answer faithfulness (RAGAs)
 - [AI Agent](../../cases/ai-agent/) — task completion rate, step efficiency, safety violation rate
 - [LLM Gateway](../../cases/llm-gateway/) — cache correctness, response quality regression per model version
-- [ML Systems / Model Serving](../../../ml-systems/patterns/model-serving/) — analogous to shadow mode + champion/challenger
 
 ---
 

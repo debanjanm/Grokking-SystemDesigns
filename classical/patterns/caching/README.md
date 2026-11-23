@@ -215,6 +215,8 @@ if cache_value == "__NOT_FOUND__":
 - [Recommendation Engine](../../../ml-systems/cases/recommendation-engine/) — pre-computed candidate cache + Redis feature cache
 - [LLM Gateway](../../../genai-systems/cases/llm-gateway/) — semantic response cache (vector similarity)
 - [Search Ranking](../../../ml-systems/cases/search-ranking/) — popular query result cache (Redis, TTL 5min)
+- [Ticket Booking](../../cases/ticket-booking/) — seat-map snapshots cached at the CDN with a ~1 s TTL; inventory stays the source of truth
+- [Notification Service](../../cases/notification-service/) — user preferences, templates and device tokens cached in Redis in front of their stores
 
 ---
 

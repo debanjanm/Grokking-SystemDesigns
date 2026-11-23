@@ -178,6 +178,9 @@ Move one logical shard at a time so any problem has a small blast radius.
 - [URL Shortener](../../cases/url-shortener/) — Cassandra partitions by short_code; every lookup is a single-key read
 - [Twitter Feed](../../cases/twitter-feed/) — tweets partitioned by author_id, follow edges stored per user; celebrity accounts are the hot-key risk
 - [Uber](../../cases/uber/) — location index sharded by region; each city's drivers live in a regional Redis cluster
+- [Chat System](../../cases/chat-system/) — inbox by device_id and messages topic by conversation_id: both keys match the only access patterns
+- [Payment System](../../cases/payment-system/) — shard by merchant_id so a payment's ledger entries commit in one local transaction; per-shard fee and clearing accounts avoid a global hot row
+- [Ticket Booking](../../cases/ticket-booking/) — seat inventory sharded by event_id; a hot on-sale gets a dedicated shard
 
 ---
 

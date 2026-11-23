@@ -190,6 +190,10 @@ The dedupe mark and the effect commit together only if the effect is in the same
 - [AI Agent](../../../genai-systems/cases/ai-agent/) — task queue between the Task API and agent workers
 - [Recommendation Engine](../../../ml-systems/cases/recommendation-engine/) — interaction events stream into the feature store and the training lake
 - [Search Ranking](../../../ml-systems/cases/search-ranking/) — `catalog.changes` events drive near-real-time index updates
+- [Chat System](../../cases/chat-system/) — durable `messages` topic keyed by conversation_id gives per-conversation ordering; "sent" is acked only after the write
+- [Notification Service](../../cases/notification-service/) — priority topics, retry topics and a DLQ isolate OTPs from bulk campaigns
+- [Payment System](../../cases/payment-system/) — transactional outbox publishes payment events to webhook delivery and downstream consumers
+- [Ticket Booking](../../cases/ticket-booking/) — order and seat events feed ticket issuance, email and analytics asynchronously
 
 ---
 

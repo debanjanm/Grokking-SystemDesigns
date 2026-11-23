@@ -184,6 +184,10 @@ A real orchestrator persists its state after every step (a database row, or a du
 
 ## Used In
 - [Uber](../../cases/uber/) — the fare charge is keyed by trip_id so a retried trip completion cannot double-charge
+- [Payment System](../../cases/payment-system/) — mandatory Idempotency-Key on every mutation; capture and refund as compensatable steps; unknown PSP outcomes resolved before any retry
+- [Ticket Booking](../../cases/ticket-booking/) — hold → pay → confirm as a saga; a refund compensates a confirm that lost its seat
+- [Notification Service](../../cases/notification-service/) — producer idempotency key plus a content-hash window suppress duplicate sends
+- [Chat System](../../cases/chat-system/) — client-generated msg_id makes send retries safe; recipients dedupe on it
 
 ---
 

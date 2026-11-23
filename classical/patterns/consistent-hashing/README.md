@@ -243,6 +243,7 @@ Solutions:
 - [Twitter Feed](../../cases/twitter-feed/) — Cassandra token ring shards tweet and follow data by partition key
 - [Uber](../../cases/uber/) — Redis Cluster slot hashing spreads the driver-location index; one regional cluster per city
 - [Recommendation Engine](../../../ml-systems/cases/recommendation-engine/) — Redis Cluster slot hashing shards the online feature store
+- [Chat System](../../cases/chat-system/) — session registry sharded across Redis Cluster hash slots
 
 ---
 

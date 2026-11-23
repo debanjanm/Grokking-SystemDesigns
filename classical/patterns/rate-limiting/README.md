@@ -281,6 +281,10 @@ def get_limits(tenant_id):
 - [RAG Pipeline](../../../genai-systems/cases/rag-pipeline/) — per-tenant query rate limit
 - [Twitter Feed](../../cases/twitter-feed/) — tweet posting limit; API rate limit for 3rd party clients
 - [Uber](../../cases/uber/) — per-rider ride-request cap; per-driver location-update throttle
+- [Chat System](../../cases/chat-system/) — per-sender message, forward and group-create limits against spam
+- [Notification Service](../../cases/notification-service/) — per-user frequency caps and per-provider token buckets
+- [Payment System](../../cases/payment-system/) — per-merchant API limits; per-card attempt limits against card testing
+- [Ticket Booking](../../cases/ticket-booking/) — waiting-room admission rate, plus per-account and per-IP purchase caps
 
 ---
 

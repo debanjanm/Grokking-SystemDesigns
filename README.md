@@ -16,6 +16,10 @@ Traditional distributed systems — scalability, availability, consistency.
 | [URL Shortener](./classical/cases/url-shortener/) | [Rate Limiting](./classical/patterns/rate-limiting/) |
 | [Twitter Feed](./classical/cases/twitter-feed/) | [Caching](./classical/patterns/caching/) |
 | [Uber](./classical/cases/uber/) | [Consistent Hashing](./classical/patterns/consistent-hashing/) |
+| [Chat System](./classical/cases/chat-system/) | [Message Queues](./classical/patterns/message-queues/) |
+| [Notification Service](./classical/cases/notification-service/) | [Sharding](./classical/patterns/sharding/) |
+| [Payment System](./classical/cases/payment-system/) | [Idempotency & Saga](./classical/patterns/idempotency-and-saga/) |
+| [Ticket Booking](./classical/cases/ticket-booking/) | |
 
 ---
 
