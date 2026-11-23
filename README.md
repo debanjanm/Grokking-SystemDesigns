@@ -51,3 +51,4 @@ LLM-native architectures — context windows, cost, hallucination, eval.
   [classical](./classical/HOW_TO_SOLVE.md) · [ML](./ml-systems/HOW_TO_SOLVE.md) · [GenAI](./genai-systems/HOW_TO_SOLVE.md)
 - Writing a case: copy [TEMPLATE.md](./TEMPLATE.md).
 - Writing a pattern: copy [PATTERN_TEMPLATE.md](./PATTERN_TEMPLATE.md).
+- Before opening a PR: `python3 scripts/check.py` (links, code snippets, pattern ↔ case links, section order, indexes).
