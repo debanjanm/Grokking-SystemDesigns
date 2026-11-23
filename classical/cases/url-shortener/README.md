@@ -274,7 +274,9 @@ On redirect:
 ## Patterns Used
 - [Caching](../../patterns/caching/) — Redis cache for short_code → long_url; 10:1 read:write ratio
 - [Consistent Hashing](../../patterns/consistent-hashing/) — Redis Cluster uses consistent hashing for cache sharding
+- [Message Queues](../../patterns/message-queues/) — click events published to Kafka; the analytics consumer is decoupled from the redirect path
 - [Rate Limiting](../../patterns/rate-limiting/) — 100 URL creations/hr per IP; anti-spam
+- [Sharding](../../patterns/sharding/) — Cassandra partitions by short_code; every lookup is a single-key read
 
 ---
 

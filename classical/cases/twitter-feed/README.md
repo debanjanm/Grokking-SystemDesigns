@@ -355,7 +355,9 @@ Solution: Redis INCR counter + async flush
 ## Patterns Used
 - [Caching](../../patterns/caching/) — timeline cache, tweet cache, user profile cache
 - [Consistent Hashing](../../patterns/consistent-hashing/) — Cassandra token ring shards tweet and follow data by partition key
+- [Message Queues](../../patterns/message-queues/) — `tweet.created` events drive fan-out; partitioned by author for per-author ordering
 - [Rate Limiting](../../patterns/rate-limiting/) — tweet posting limit; API rate limit for 3rd party clients
+- [Sharding](../../patterns/sharding/) — tweets partitioned by author_id, follow edges stored per user; celebrity accounts are the hot-key risk
 
 ---
 

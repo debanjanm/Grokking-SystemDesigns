@@ -313,6 +313,7 @@ Each provider (OpenAI, Anthropic, Gemini) implements this interface. Gateway nev
 ## Patterns Used
 - [Caching](../../../classical/patterns/caching/) — semantic response cache (vector similarity)
 - [LLM Evaluation](../../patterns/evaluation/) — cache correctness, response quality regression per model version
+- [Message Queues](../../../classical/patterns/message-queues/) — cost events flow Kafka → ClickHouse off the request path
 - [Prompt Caching](../../patterns/prompt-caching/) — gateway passes provider cache markers through and bills cached-read/write tokens separately, alongside its own semantic cache
 - [Rate Limiting](../../../classical/patterns/rate-limiting/) — token bucket per tenant (request + token level)
 - [Vector Search](../../patterns/vector-search/) — semantic response cache: query embedding → similar past queries → cached response

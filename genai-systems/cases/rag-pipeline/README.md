@@ -319,6 +319,7 @@ Query
 
 ## Patterns Used
 - [LLM Evaluation](../../patterns/evaluation/) — retrieval recall, context precision, answer faithfulness (RAGAs)
+- [Message Queues](../../../classical/patterns/message-queues/) — `doc.uploaded` events decouple upload from parsing, chunking and embedding
 - [Prompt Caching](../../patterns/prompt-caching/) — provider cache on the static system prompt and instructions; retrieved chunks vary per query, so they sit after the cache breakpoint
 - [Rate Limiting](../../../classical/patterns/rate-limiting/) — per-tenant query rate limit
 - [Vector Search](../../patterns/vector-search/) — core retrieval: chunk embeddings → ANN search → reranker → LLM context

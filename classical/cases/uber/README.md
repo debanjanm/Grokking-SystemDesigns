@@ -312,7 +312,7 @@ Transitions (with optimistic locking):
 - **Haversine distance:** exact great-circle distance for ranking candidates within geohash search result. O(N) on candidate set (usually < 50 drivers).
 - **ETA computation:** call Google Maps / internal routing API for top-3 candidates after initial distance filter. Cache route ETAs per (driver_id, pickup) for 60s.
 - **Driver location TTL (30s):** driver considered offline if no update in 30s. Automatic cleanup without explicit offline signal.
-- **Payment fare calculation:** `fare = base_fare + (distance_km × per_km_rate) + (duration_min × per_min_rate)` × surge_multiplier. Calculated server-side on trip completion.
+- **Payment fare calculation:** `fare = base_fare + (distance_km × per_km_rate) + (duration_min × per_min_rate)` × surge_multiplier. Calculated server-side on trip completion. The charge call carries an idempotency key equal to the trip_id, so a retried completion cannot double-charge.
 
 ### Security Design
 - AuthN: rider + driver authenticate via JWT; driver identity linked to verified government ID
@@ -393,7 +393,10 @@ Transitions (with optimistic locking):
 ## Patterns Used
 - [Caching](../../patterns/caching/) — driver location cache, surge pricing cache, ETA cache
 - [Consistent Hashing](../../patterns/consistent-hashing/) — Redis Cluster slot hashing spreads the driver-location index; one regional cluster per city
+- [Idempotency & Saga](../../patterns/idempotency-and-saga/) — the fare charge is keyed by trip_id so a retried trip completion cannot double-charge
+- [Message Queues](../../patterns/message-queues/) — `location.updated` stream feeds WebSocket pushes to riders during a trip
 - [Rate Limiting](../../patterns/rate-limiting/) — per-rider ride-request cap; per-driver location-update throttle
+- [Sharding](../../patterns/sharding/) — location index sharded by region; each city's drivers live in a regional Redis cluster
 
 ---
 
