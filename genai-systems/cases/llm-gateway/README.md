@@ -53,15 +53,15 @@ Design a centralized gateway that routes LLM requests across multiple providers,
 ### Bandwidth Estimation
 | Metric | Value |
 |---|---|
-| Token throughput (input) | ~1B tokens/day |
-| Token throughput (output) | ~250M tokens/day |
+| Token throughput (input) | ~20B tokens/day (10M × 2,000) ≈ 230K tokens/sec avg |
+| Token throughput (output) | ~5B tokens/day (10M × 500) ≈ 58K tokens/sec avg |
 
 ### Cost Estimation
 | Metric | Value |
 |---|---|
-| Tokens/day | ~1.25B |
-| Expected cost/day (blended) | ~$5,000–$20,000 |
-| Cache hit target (30%) saves | ~$1,500–$6,000/day |
+| Tokens/day | ~25B |
+| Expected cost/day | ~$45K (small-model mix, ~$1/$5 per M in/out) to ~$135K (large-model mix, ~$3/$15) — illustrative list prices, verify |
+| Cache hit target (30%) saves | ~$13K–$40K/day |
 
 ---
 
@@ -169,7 +169,7 @@ rate_limit_counters (Redis):
 ```
 POST /v1/chat/completions          ← OpenAI-compatible interface
 Request:  {
-  "model": "claude-sonnet-4-6",   ← gateway model alias
+  "model": "claude-sonnet-5-5",   ← gateway model alias
   "messages": [...],
   "temperature": 0.7,
   "x-gateway-strategy": "cost"    ← optional routing hint
@@ -206,10 +206,10 @@ Do NOT cache:
 #### Provider Adapter
 ```python
 class ProviderAdapter:
-    def complete(self, messages, model, tools, max_tokens) -> Response
-    def stream(self, ...) -> AsyncIterator[Chunk]
-    def embed(self, texts) -> List[Vector]
-    def count_tokens(self, messages) -> int
+    def complete(self, messages, model, tools, max_tokens) -> Response: ...
+    def stream(self, messages, model, tools, max_tokens) -> AsyncIterator[Chunk]: ...
+    def embed(self, texts) -> List[Vector]: ...
+    def count_tokens(self, messages) -> int: ...
 ```
 
 Each provider (OpenAI, Anthropic, Gemini) implements this interface. Gateway never calls provider SDK directly — always through adapter.
@@ -233,7 +233,7 @@ Each provider (OpenAI, Anthropic, Gemini) implements this interface. Gateway nev
 - **Token pre-estimation:** Use tiktoken (OpenAI) or model-specific tokenizer to estimate input tokens before call — needed for token-level rate check. Actual count reconciled after response.
 - **Circuit breaker per provider:** Open after 5 consecutive 5xx in 10s window → route to backup → half-open after 30s.
 - **Caching strategy:** Semantic cache with cosine threshold 0.95. Cache key includes `system_prompt_hash` to prevent cross-context hits. TTL: 1 hour default, configurable.
-- **Cost calculation:** `cost = (input_tokens × input_price) + (output_tokens × output_price)`. Price table stored in config (Redis), not DB — update without deploy.
+- **Cost calculation:** `cost = (input_tokens × input_price) + (output_tokens × output_price)`. Price table stored in config (Redis), not DB — update without deploy. Provider prompt-cache tokens are priced differently (cache reads ≈ 10% of input price, cache writes at a premium), so the adapter returns `cache_read_tokens` and `cache_write_tokens` separately and the ledger bills them at their own rates.
 
 ### Security Design
 - AuthN: HMAC-SHA256 API key validation (compare key_hash, never store raw key)
@@ -307,6 +307,16 @@ Each provider (OpenAI, Anthropic, Gemini) implements this interface. Gateway nev
 - Tune similarity threshold per tenant based on observed hit quality
 - A/B routing experiments: compare model outputs on same query → quality metrics → update default routing
 - Cost anomaly detection: alert on 3x spike vs 7-day rolling average per tenant
+
+---
+
+## Patterns Used
+- [Caching](../../../classical/patterns/caching/) — semantic response cache (vector similarity)
+- [LLM Evaluation](../../patterns/evaluation/) — cache correctness, response quality regression per model version
+- [Message Queues](../../../classical/patterns/message-queues/) — cost events flow Kafka → ClickHouse off the request path
+- [Prompt Caching](../../patterns/prompt-caching/) — gateway passes provider cache markers through and bills cached-read/write tokens separately, alongside its own semantic cache
+- [Rate Limiting](../../../classical/patterns/rate-limiting/) — token bucket per tenant (request + token level)
+- [Vector Search](../../patterns/vector-search/) — semantic response cache: query embedding → similar past queries → cached response
 
 ---
 

@@ -286,6 +286,10 @@ Pitfall: don't use DB row locks for distributed systems (deadlock, connection sa
 
 ---
 
+Deep dives: [Caching](./patterns/caching/) · [Rate Limiting](./patterns/rate-limiting/) · [Consistent Hashing](./patterns/consistent-hashing/) · [Message Queues](./patterns/message-queues/) · [Sharding](./patterns/sharding/) · [Idempotency & Saga](./patterns/idempotency-and-saga/)
+
+---
+
 ## Interview Tips (Classical)
 
 **Always mention:**

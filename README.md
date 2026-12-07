@@ -16,6 +16,10 @@ Traditional distributed systems — scalability, availability, consistency.
 | [URL Shortener](./classical/cases/url-shortener/) | [Rate Limiting](./classical/patterns/rate-limiting/) |
 | [Twitter Feed](./classical/cases/twitter-feed/) | [Caching](./classical/patterns/caching/) |
 | [Uber](./classical/cases/uber/) | [Consistent Hashing](./classical/patterns/consistent-hashing/) |
+| [Chat System](./classical/cases/chat-system/) | [Message Queues](./classical/patterns/message-queues/) |
+| [Notification Service](./classical/cases/notification-service/) | [Sharding](./classical/patterns/sharding/) |
+| [Payment System](./classical/cases/payment-system/) | [Idempotency & Saga](./classical/patterns/idempotency-and-saga/) |
+| [Ticket Booking](./classical/cases/ticket-booking/) | |
 
 ---
 
@@ -41,12 +45,10 @@ LLM-native architectures — context windows, cost, hallucination, eval.
 
 ---
 
-## Case Template
+## How to Use This Repo
 
-Each case follows this structure:
-- **Problem** — what to design, scale requirements
-- **Requirements** — functional + non-functional
-- **Design** — components, data flow, key decisions
-- **Tradeoffs** — what was sacrificed, alternatives considered
-- **Patterns used** — links back to `/patterns/`
-- **Interview tips** — what interviewers look for
+- New to system design? Read [HOW_TO_SOLVE.md](./HOW_TO_SOLVE.md), then the guide for your domain:
+  [classical](./classical/HOW_TO_SOLVE.md) · [ML](./ml-systems/HOW_TO_SOLVE.md) · [GenAI](./genai-systems/HOW_TO_SOLVE.md)
+- Writing a case: copy [TEMPLATE.md](./TEMPLATE.md).
+- Writing a pattern: copy [PATTERN_TEMPLATE.md](./PATTERN_TEMPLATE.md).
+- Before opening a PR: `python3 scripts/check.py` (links, code snippets, pattern ↔ case links, section order, indexes).

@@ -136,11 +136,13 @@ Solutions:
      else:
        wait 50ms → retry cache lookup
 
-2. Probabilistic early refresh:
-   remaining_ttl = TTL(key)
-   if random() < exp(-beta × remaining_ttl):
+2. Probabilistic early refresh (XFetch):
+   # delta = how long a recompute takes; beta ~ 1.0 (higher = refresh earlier)
+   expiry = now + TTL(key)
+   if now - delta * beta * log(random()) >= expiry:
      refresh cache now (before expiry)
-   # Starts refreshing slightly before TTL — avoids hard expiry storm
+   # log(random()) < 0, so the check fires early; likelier as expiry nears and for slow recomputes.
+   # Usually one caller wins before the key expires, so there is no stampede.
 
 3. Background refresh:
    Async job refreshes cache before TTL expires
@@ -210,9 +212,11 @@ if cache_value == "__NOT_FOUND__":
 - [URL Shortener](../../cases/url-shortener/) — Redis cache for short_code → long_url; 10:1 read:write ratio
 - [Twitter Feed](../../cases/twitter-feed/) — timeline cache, tweet cache, user profile cache
 - [Uber](../../cases/uber/) — driver location cache, surge pricing cache, ETA cache
-- [ML Model Serving](../../../ml-systems/patterns/model-serving/) — prediction cache for repeated inputs
+- [Recommendation Engine](../../../ml-systems/cases/recommendation-engine/) — pre-computed candidate cache + Redis feature cache
 - [LLM Gateway](../../../genai-systems/cases/llm-gateway/) — semantic response cache (vector similarity)
 - [Search Ranking](../../../ml-systems/cases/search-ranking/) — popular query result cache (Redis, TTL 5min)
+- [Ticket Booking](../../cases/ticket-booking/) — seat-map snapshots cached at the CDN with a ~1 s TTL; inventory stays the source of truth
+- [Notification Service](../../cases/notification-service/) — user preferences, templates and device tokens cached in Redis in front of their stores
 
 ---
 

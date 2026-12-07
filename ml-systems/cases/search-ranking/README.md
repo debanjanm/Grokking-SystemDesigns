@@ -51,7 +51,7 @@ Design a search ranking system (like Google Shopping, Amazon Search, or LinkedIn
 | Metric | Value |
 |---|---|
 | Hot inverted index shards (in-memory) | ~500 GB |
-| Dense vector index (ANN, in-memory) | ~5 TB (distributed) |
+| Dense vector index (ANN, in-memory) | ~2.5 TB (PQ-compressed ~4×, sharded across nodes; 10 TB raw on disk) |
 | Query result cache (Redis) | ~50 GB |
 | User feature cache | ~100 GB |
 
@@ -381,6 +381,15 @@ Personalized: user's recent search history boosts matching suggestions.
 - Online eval: interleaving experiment (blend two rankers in single SERP) for faster A/B signal than full experiment
 - Continuous index updates: item popularity scores updated daily from sales/view logs → re-indexed
 - Query clustering: group rare queries with similar popular queries for better coverage on tail queries
+
+---
+
+## Patterns Used
+- [Caching](../../../classical/patterns/caching/) — popular query result cache (Redis, TTL 5min)
+- [Feature Store](../../patterns/feature-store/) — user query affinity, click history, category preferences
+- [Message Queues](../../../classical/patterns/message-queues/) — `catalog.changes` events drive near-real-time index updates
+- [Model Serving](../../patterns/model-serving/) — L2 LTR model serving per query, shadow testing new ranking models
+- [Training Pipeline](../../patterns/training-pipeline/) — weekly LTR retraining on click logs; IPS position bias correction in training
 
 ---
 
